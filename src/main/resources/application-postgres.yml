@@ -1,4 +1,7 @@
 spring:
+  h2:
+    console:
+      enabled: false
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/fraud_engine}
     username: ${DB_USERNAME:fraud_user}
@@ -11,3 +14,7 @@ spring:
     properties:
       hibernate:
         format_sql: true
+
+  data:
+    redis:
+      url: ${SPRING_DATA_REDIS_URL:redis://localhost:6379}

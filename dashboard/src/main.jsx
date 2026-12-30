@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { apiUrl } from './api';
 import './style.css';
 
 function App() {
@@ -19,7 +20,7 @@ function App() {
     timestamp: new Date().toISOString()
   });
 
-  const load = () => fetch('/api/dashboard/metrics')
+  const load = () => fetch(apiUrl('/api/dashboard/metrics'))
     .then(async r => {
       const text = await r.text();
       if (!r.ok) throw new Error(`Dashboard API returned ${r.status}: ${text || 'empty response'}`);
@@ -31,7 +32,7 @@ function App() {
 
   const submit = async e => {
     e.preventDefault();
-    const response = await fetch('/api/fraud/score', {
+    const response = await fetch(apiUrl('/api/fraud/score'), {
       method: 'POST', headers: {'Content-Type':'application/json'},
       body: JSON.stringify({...form, amount: Number(form.amount)})
     });
@@ -42,7 +43,7 @@ function App() {
 
   const registerClient = async () => {
     try {
-      const response = await fetch('/api/demo/clients/register', {
+      const response = await fetch(apiUrl('/api/demo/clients/register'), {
         method: 'POST', headers: {'Content-Type':'application/json'},
         body: JSON.stringify({name: clientName})
       });
@@ -69,7 +70,7 @@ function App() {
       setEventStatus('Metadata must be valid JSON');
       return;
     }
-    const response = await fetch('/api/demo/events', {
+    const response = await fetch(apiUrl('/api/demo/events'), {
       method: 'POST',
       headers: {'Content-Type':'application/json', 'X-API-Key': client.apiKey},
       body: JSON.stringify({userId:eventUser, type:eventType, metadata:parsed})
@@ -83,7 +84,7 @@ function App() {
       setScoreStatus('Register a client first');
       return;
     }
-    const response = await fetch(`/api/demo/scores/${encodeURIComponent(scoreUser)}`, {
+    const response = await fetch(apiUrl(`/api/demo/scores/${encodeURIComponent(scoreUser)}`), {
       headers: {'X-API-Key': client.apiKey}
     });
     const data = await response.json();
