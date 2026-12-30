@@ -51,7 +51,7 @@ Entries also expire after 10 minutes as a safety net.
 ## Tech stack
 
 * **Java 17 / Spring Boot** — REST API, dependency injection
-* **PostgreSQL** — primary datastore, with JSONB for flexible event metadata
+* **H2** — Current default/test database after the application.properties changes were undone
 * **Spring Data JPA / Hibernate** — ORM layer
 * **Spring Security** — API key authentication filter chain
 * **BCrypt** — one-way hashing for API keys
